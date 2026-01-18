@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>iTransfer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="dark-theme">
+
+<div id="finder-window" class="window" onclick="bringToFront('finder')">
+  <div class="sidebar-bg">
+      <div class="window-header" id="finder-header">
+          <div class="window-controls">
+            <span class="dot red" onclick="closeWindow('finder')"></span>
+            <span class="dot yellow" onclick="minimizeWindow('finder')"></span>
+            <span class="dot green" onclick="toggleFullScreen('finder')"></span>
+          </div>
+      </div>
+      
+      <aside id="sidebar">
+        <div class="sidebar-section">
+          <div class="section-title">Favoritos</div>
+          <ul>
+            <li onclick="navigateTo('')" id="sidebar-home"><i class="ph-fill ph-house"></i> Início</li>
+            <li onclick="alert('Demo')"><i class="ph-fill ph-desktop"></i> Mesa</li>
+            <li onclick="alert('Demo')"><i class="ph-fill ph-download-simple"></i> Downloads</li>
+            <li onclick="navigateTo('.Trash')" id="sidebar-trash"><i class="ph-fill ph-trash"></i> Lixeira</li>
+          </ul>
+        </div>
+      </aside>
+  </div>
+
+  <main id="main-content">
+    <header id="toolbar">
+      <div class="nav-buttons">
+        <button onclick="goBack()" id="btn-back" disabled><i class="ph-bold ph-caret-left"></i></button>
+        <button onclick="goForward()" id="btn-fwd" disabled><i class="ph-bold ph-caret-right"></i></button>
+        <span class="path-display" id="currentPathName">iTransfer</span>
+      </div>
+      <div class="view-options">
+        <button onclick="toggleTheme()"><i class="ph-fill ph-moon"></i></button>
+        <button onclick="fileInput.click()"><i class="ph-fill ph-upload-simple"></i></button>
+      </div>
+    </header>
+    <div id="breadcrumbs"></div>
+    <div id="files-container"><div id="files"></div></div>
+    <footer id="status-bar"><span id="item-count">Carregando...</span></footer>
+  </main>
+</div>
+
+<div id="safari-window" class="window" style="display: none;" onclick="bringToFront('safari')">
+    <div class="safari-header" id="safari-header">
+        <div class="window-controls">
+            <span class="dot red" onclick="closeWindow('safari')"></span>
+            <span class="dot yellow" onclick="closeWindow('safari')"></span>
+            <span class="dot green" onclick="toggleFullScreen('safari')"></span>
+        </div>
+        
+        <div class="safari-controls">
+            <button class="safari-btn"><i class="ph-bold ph-caret-left"></i></button>
+            <button class="safari-btn"><i class="ph-bold ph-caret-right"></i></button>
+            <button class="safari-btn"><i class="ph-bold ph-columns"></i></button>
+        </div>
+
+        <div class="url-bar-container">
+            <div class="url-bar">
+                <i class="ph-fill ph-lock-key secure-icon"></i>
+                <input type="text" id="safari-url" placeholder="Pesquisar ou digitar site" onkeypress="handleSafariSearch(event)">
+                <i class="ph-bold ph-arrow-clockwise reload-icon"></i>
+            </div>
+        </div>
+
+        <div class="safari-controls right">
+            <button class="safari-btn"><i class="ph-bold ph-plus"></i></button>
+            <button class="safari-btn"><i class="ph-bold ph-squares-four"></i></button>
+        </div>
+    </div>
+    
+    <div class="safari-content">
+        <iframe id="safari-frame" src="about:blank"></iframe>
+    </div>
+</div>
+
+<div id="dock-container">
+    <div id="dock">
+        <div class="dock-item" onclick="openWindow('finder')" title="Finder">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Finder_Icon_macOS_Big_Sur.png">
+            <div class="dock-dot active" id="dot-finder"></div>
+        </div>
+        
+        <div class="dock-item" onclick="openWindow('safari')" title="Safari">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Safari_browser_logo.svg/1024px-Safari_browser_logo.svg.png">
+            <div class="dock-dot" id="dot-safari"></div>
+        </div>
+
+        <div class="dock-separator"></div>
+
+        <div class="dock-item" onclick="navigateTo('.Trash'); openWindow('finder')" title="Lixeira">
+            <img src="https://findicons.com/files/icons/569/longhorn_objects/128/trash_full.png" alt="Lixeira">
+        </div>
+    </div>
+</div>
+
+<input type="file" id="fileInput" hidden>
+
+<ul id="contextMenu" class="ctx-menu">
+  <li onclick="openItem()">Abrir</li>
+  <li onclick="downloadItem()">Baixar no PC</li>
+  <li onclick="renameItem()">Renomear</li>
+  <li class="separator"></li>
+  <li onclick="extractZip()" id="ctx-extract">Extrair aqui</li>
+  <li onclick="deleteItem()" class="danger">Mover para Lixo</li>
+</ul>
+
+<ul id="contextMenuEmpty" class="ctx-menu">
+    <li onclick="newFolder()">Nova Pasta</li>
+    <li class="separator"></li>
+    <li onclick="fileInput.click()">Importar Arquivo...</li>
+    <li onclick="load()">Atualizar</li>
+</ul>
+
+<div id="quickLookOverlay" onclick="closePreview(event)">
+    <div class="quick-look-window">
+        <header>
+            <span id="previewTitle">Preview</span>
+            <button class="done-btn" onclick="document.getElementById('quickLookOverlay').style.display='none'">Concluído</button>
+        </header>
+        <div class="preview-content" id="previewContent"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

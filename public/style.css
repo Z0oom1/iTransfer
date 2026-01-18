@@ -1,0 +1,223 @@
+:root {
+    --bg-app: url('https://4kwallpapers.com/images/wallpapers/macos-monterey-stock-dark-mode-layers-5k-4480x2520-5889.jpg');
+    --window-bg: rgba(30, 30, 30, 0.75);
+    --sidebar-bg: rgba(20, 20, 20, 0.5);
+    --dock-bg: rgba(255, 255, 255, 0.1); 
+    --dock-border: rgba(255, 255, 255, 0.2);
+    --text-primary: #ffffff;
+    --text-secondary: #98989d;
+    --accent-color: #0a84ff;
+    --selection-bg: rgba(10, 132, 255, 0.3);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --hover-bg: rgba(255, 255, 255, 0.1);
+    --danger: #ff453a;
+    --shadow: 0 20px 50px rgba(0,0,0,0.5);
+    
+    /* Safari Colors */
+    --safari-header: #323232;
+    --safari-input: #424242;
+    --safari-input-text: #fff;
+}
+
+body.light-theme {
+    --bg-app: url('https://4kwallpapers.com/images/wallpapers/macos-monterey-stock-light-layers-5k-4480x2520-5888.jpg');
+    --window-bg: rgba(245, 245, 245, 0.85);
+    --sidebar-bg: rgba(230, 233, 237, 0.6);
+    --dock-bg: rgba(255, 255, 255, 0.4);
+    --dock-border: rgba(255, 255, 255, 0.4);
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --accent-color: #007aff;
+    --selection-bg: rgba(0, 122, 255, 0.2);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --hover-bg: rgba(0, 0, 0, 0.05);
+    --danger: #ff3b30;
+    --shadow: 0 20px 50px rgba(0,0,0,0.2);
+    
+    --safari-header: #f3f3f3;
+    --safari-input: #ffffff;
+    --safari-input-text: #000;
+}
+
+* { box-sizing: border-box; user-select: none; }
+body { margin: 0; height: 100vh; background-image: var(--bg-app); background-size: cover; background-position: center; font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-primary); overflow: hidden; transition: background-image 0.5s ease; }
+
+/* === WINDOW SYSTEM (Arrastar e Redimensionar) === */
+.window {
+    position: absolute; /* Essencial para mover */
+    width: 960px; height: 600px;
+    background: var(--window-bg);
+    backdrop-filter: blur(25px) saturate(180%);
+    border-radius: 12px;
+    box-shadow: var(--shadow), 0 0 0 1px var(--border-color);
+    display: flex;
+    overflow: hidden;
+    
+    /* Habilita Redimensionamento */
+    resize: both; 
+    min-width: 600px;
+    min-height: 400px;
+    
+    transition: opacity 0.2s, transform 0.2s; 
+    /* Removemos transition de width/height para o resize manual ficar fluido */
+}
+
+/* Finder Layout */
+#finder-window { top: 100px; left: 100px; z-index: 10; }
+.sidebar-bg { width: 220px; background: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; }
+.window-header { height: 52px; display: flex; align-items: center; cursor: grab; } /* Área de arrastar */
+.window-header:active { cursor: grabbing; }
+
+/* Safari Layout */
+#safari-window { 
+    top: 120px; left: 120px; z-index: 11; 
+    flex-direction: column; 
+    background: var(--safari-header);
+}
+
+.fullscreen {
+    top: 0 !important; left: 0 !important;
+    width: 100% !important; height: 100% !important;
+    border-radius: 0;
+    resize: none;
+}
+
+/* Animações */
+.window-open-anim { animation: openWindow 0.4s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
+.window-close-anim { animation: closeWindow 0.3s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
+@keyframes openWindow { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes closeWindow { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.95); } }
+
+/* === CONTROLS === */
+.window-controls { padding: 0 18px; display: flex; gap: 8px; align-items: center; height: 100%; }
+.dot { width: 12px; height: 12px; border-radius: 50%; cursor: pointer; position: relative; }
+.dot:hover::after { content: ''; position: absolute; width: 6px; height: 6px; top: 3px; left: 3px; border-radius: 50%; background: rgba(0,0,0,0.4); }
+.red { background: #ff5f57; border: 0.5px solid #e0443e; }
+.yellow { background: #febc2e; border: 0.5px solid #dba524; }
+.green { background: #28c840; border: 0.5px solid #1aab29; }
+
+/* === SAFARI UI (Redesenhado) === */
+.safari-header {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--safari-header);
+    cursor: grab; /* Área de arrastar */
+}
+.safari-header:active { cursor: grabbing; }
+
+.safari-controls { display: flex; gap: 15px; padding: 0 15px; }
+.safari-controls.right { margin-left: auto; }
+.safari-btn { background: none; border: none; color: var(--text-primary); font-size: 16px; opacity: 0.6; cursor: pointer; padding: 0; }
+.safari-btn:hover { opacity: 1; }
+
+.url-bar-container { flex: 1; display: flex; justify-content: center; }
+.url-bar {
+    width: 100%; max-width: 600px;
+    height: 34px;
+    background: var(--safari-input);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+}
+.url-bar:focus-within { box-shadow: 0 0 0 2px var(--accent-color); }
+.secure-icon { margin-right: 8px; font-size: 12px; color: var(--text-secondary); }
+.reload-icon { margin-left: 8px; font-size: 12px; cursor: pointer; }
+#safari-url {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--safari-input-text);
+    text-align: center;
+    outline: none;
+    font-size: 13px;
+    font-weight: 400;
+}
+.safari-content { flex: 1; background: white; position: relative; }
+#safari-frame { width: 100%; height: 100%; border: none; }
+
+/* === FINDER INTERNALS === */
+#sidebar { padding-top: 10px; }
+.section-title { font-size: 11px; font-weight: 600; color: var(--text-secondary); padding: 0 18px 8px; opacity: 0.8; }
+#sidebar ul { list-style: none; padding: 0 10px; margin: 0; }
+#sidebar li { padding: 6px 10px; border-radius: 5px; font-size: 13px; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 10px; }
+#sidebar li:hover { background: var(--hover-bg); }
+#sidebar li i { font-size: 16px; color: var(--accent-color); }
+
+#main-content { flex: 1; display: flex; flex-direction: column; background: var(--window-bg); } /* Fundo do main content separado da sidebar */
+#toolbar { height: 52px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--border-color); justify-content: space-between; cursor: grab; }
+#toolbar:active { cursor: grabbing; }
+
+.nav-buttons button, .view-options button { background: none; border: none; color: var(--text-primary); font-size: 18px; cursor: pointer; padding: 4px; border-radius: 5px; opacity: 0.8; }
+.nav-buttons button:hover, .view-options button:hover { background: var(--hover-bg); opacity: 1; }
+.path-display { font-weight: 600; font-size: 14px; margin-left: 15px; color: var(--text-primary); }
+
+/* --- PATH BAR (BREADCRUMBS) - Estilo macOS Nativo --- */
+#breadcrumbs {
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.crumb {
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+}
+
+/* Hover estilo "pílula" do Finder */
+.crumb:hover {
+    background: rgba(128, 128, 128, 0.2);
+    color: var(--text-primary);
+    text-decoration: none; /* Remove o sublinhado antigo */
+}
+/* FIM PATH BAR */
+
+#files-container { flex: 1; overflow-y: auto; padding: 20px; }
+#files { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 20px; }
+.item { display: flex; flex-direction: column; align-items: center; padding: 10px; border-radius: 5px; border: 1px solid transparent; color: var(--text-primary); }
+.item:hover { background: var(--hover-bg); }
+.item.selected { background: var(--selection-bg); border-color: rgba(10, 132, 255, 0.4); }
+.item img { width: 64px; height: 64px; object-fit: contain; margin-bottom: 6px; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+.item span { font-size: 12px; text-align: center; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 6px; border-radius: 4px; }
+.item.selected span { background: var(--accent-color); color: white; }
+#status-bar { height: 28px; display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--border-color); font-size: 11px; color: var(--text-secondary); }
+
+/* === DOCK & UTILS === */
+#dock-container { position: fixed; bottom: 20px; width: 100%; display: flex; justify-content: center; z-index: 100; pointer-events: none; }
+#dock { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 0 14px; height: 68px; background: var(--dock-bg); backdrop-filter: blur(20px); border: 1px solid var(--dock-border); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.dock-item { width: 50px; height: 50px; position: relative; cursor: pointer; display: flex; justify-content: center; align-items: flex-end; transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.dock-item:hover { transform: scale(1.15) translateY(-10px); }
+.dock-item img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+.dock-separator { width: 1px; height: 40px; background: rgba(255,255,255,0.2); margin: 0 5px; }
+.dock-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.8); border-radius: 50%; position: absolute; bottom: -8px; display: none; box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+.dock-dot.active { display: block; }
+
+.ctx-menu { position: fixed; display: none; background: var(--window-bg); backdrop-filter: blur(15px); border-radius: 8px; padding: 5px; width: 200px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid var(--border-color); z-index: 2000; }
+.ctx-menu li { padding: 4px 10px; font-size: 13px; border-radius: 4px; color: var(--text-primary); cursor: pointer; }
+.ctx-menu li:hover { background: var(--accent-color); color: white; }
+.separator { height: 1px; background: var(--border-color); margin: 4px 0; padding: 0; pointer-events: none; }
+
+#quickLookOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.2); display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px); z-index: 3000; }
+.quick-look-window { background: var(--window-bg); padding: 0; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); border: 1px solid var(--border-color); min-width: 400px; }
+.quick-look-window header { padding: 10px 15px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+.done-btn { background: #007aff; color: white; border: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+.preview-content { padding: 20px; display: flex; justify-content: center; }
+.preview-content img { max-height: 65vh; max-width: 80vw; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
